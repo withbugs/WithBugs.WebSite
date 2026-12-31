@@ -119,12 +119,6 @@ export function createSculptureGarden(scene, renderer) {
 }
 
 export function finishSculptures(model, scene, garden) {
-    // A small outward stagger reveals the rear silhouettes from the front.
-    var house = model.getObjectByName('LittleResidents');
-    var puzzle = model.getObjectByName('PhotoSlide');
-    if (house) house.position.x -= 0.24;
-    if (puzzle) puzzle.position.x += 0.24;
-
     model.traverse(function (object) {
         if (!object.isMesh) return;
         object.castShadow = object.receiveShadow = true;
